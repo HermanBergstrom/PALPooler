@@ -93,4 +93,5 @@ Checksums are SHA-256 of the newline-joined `split:sample_id` list in storage or
 | Pneumonia (RSNA) | 21,348 / 0 / 5,336 | `532c747989de798dca2519c3814e55998cfb4f8f0056405db56515c982319281` | re-extracted |
 | 20 Newsgroups | 9,422 / 1,885 / 7,539 | `24e73ac697c39f186484d0bf063c4ba6a839d0efce89a30cb544038b2150f713` | re-extracted |
 | IMDB | 24,999 / 5,001 / 20,000 | `1000a2e57eaddb493a3a7ec85ce017ec0935c2532f26c72ff8ee6fc0ce5e2182` | re-extracted |
+| Yelp | 49,999 / 10,001 / 40,000 |  | re-extracted;  = line index in the review JSON |
 | AG News | 63,799 / 12,761 / 51,040 | `a1019682946f31e7936e0018bc9312cada83e31cdc086dfa3bbeff835f3f7d62` | re-extracted |
