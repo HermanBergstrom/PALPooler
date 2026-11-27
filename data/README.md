@@ -93,6 +93,7 @@ Checksums are SHA-256 of the newline-joined `split:sample_id` list in storage or
 |---|---|---|---|
 | Butterflies | 5,200 / 0 / 1,299 | `6e165559c91ee4e83fe46da31cbbaa4c10e10c4c11235a39d6f9740c5c9c5f1c` | original features; 100 re-extracted images have cosine 1.000000 to the stored ones |
 | Pneumonia (RSNA) | 21,348 / 0 / 5,336 | `532c747989de798dca2519c3814e55998cfb4f8f0056405db56515c982319281` | re-extracted |
+| Open Images (rebuilt split) | 30,000 / 0 / 10,000 | `59894ffeafbbd27de320c1d39a4d136404ce6c54739620f42e14cbc04b80142f` | new seeded sample (seed 42), bbox-label rule |
 | 20 Newsgroups | 9,422 / 1,885 / 7,539 | `24e73ac697c39f186484d0bf063c4ba6a839d0efce89a30cb544038b2150f713` | re-extracted |
 | IMDB | 24,999 / 5,001 / 20,000 | `1000a2e57eaddb493a3a7ec85ce017ec0935c2532f26c72ff8ee6fc0ce5e2182` | re-extracted |
 | Yelp | 49,999 / 10,001 / 40,000 | `6e427cb11a529d94d1f6ef5d83dd496ef917207a18da8f9339c4dd1bfc0e2683` | re-extracted; `sample_id` = line index in the review JSON |
