@@ -65,6 +65,7 @@ import copy
 import csv
 import dataclasses
 import json
+import os
 import random
 import sys
 import time
@@ -599,12 +600,28 @@ def _load_record(path: Path) -> dict:
     return {}
 
 
-def _save_record(path: Path, record: dict) -> None:
+def _save_record(path: Path, record: dict) -> dict:
+    """Merge *record* into the file at *path* under an exclusive lock and return the result.
+
+    Several jobs may write the same (experiment, dataset, size, seed) file when conditions are
+    split across jobs: runs already on disk are kept (ours win on a label clash); baselines
+    are taken from *record* when present, else from disk.
+    """
+    import fcntl
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
-    with tmp.open("w") as f:
-        json.dump(record, f, indent=2)
-    tmp.replace(path)
+    with open(path.with_suffix(".json.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        on_disk = _load_record(path)
+        merged = {**on_disk, **{k: v for k, v in record.items() if k not in ("runs", "baselines")}}
+        merged["runs"] = {**on_disk.get("runs", {}), **record.get("runs", {})}
+        if "baselines" in on_disk or "baselines" in record:
+            merged["baselines"] = record.get("baselines") or on_disk.get("baselines")
+        tmp = path.with_suffix(f".json.tmp{os.getpid()}")
+        with tmp.open("w") as f:
+            json.dump(merged, f, indent=2)
+        tmp.replace(path)
+    return merged
 
 
 def _resolve_device(args, dataset: str) -> str:
@@ -660,7 +677,7 @@ def run_experiment(args) -> None:
                 record.setdefault("runs", {})
                 if "baselines" not in record or args.overwrite:
                     record["baselines"] = run_baselines(data, seed)
-                    _save_record(path, record)
+                    record = _save_record(path, record)
 
                 for label, spec in todo:
                     print(f"\n--- {label} ---")
@@ -681,7 +698,7 @@ def run_experiment(args) -> None:
                         res["config"] = _jsonable(dataclasses.asdict(cfg))
                     res["started_at"] = t0
                     record["runs"][label] = res
-                    _save_record(path, record)
+                    record = _save_record(path, record)
 
                 if args.experiment == "backprop":
                     bp_runs = {k: v for k, v in record["runs"].items()
@@ -694,7 +711,7 @@ def run_experiment(args) -> None:
                         sel["total_tuning_wall_time_s"] = round(
                             sum(v["fit_wall_time_s"] for v in bp_runs.values()), 2)
                         record["runs"]["backprop"] = sel
-                        _save_record(path, record)
+                        record = _save_record(path, record)
                 print(f"[saved] {path}")
 
 
@@ -805,8 +822,9 @@ def _parse_args() -> argparse.Namespace:
     common(sp)
     sp.add_argument("--with-pal", action="store_true",
                     help="Also fit PAL in the same process (for matched timing/memory)")
-    sp.add_argument("--lrs", nargs="+", type=float, default=[1e-4, 1e-3, 1e-2],
-                    help="Learning rates; the one with the best validation accuracy is reported")
+    sp.add_argument("--lrs", nargs="*", type=float, default=[1e-4, 1e-3, 1e-2],
+                    help="Learning rates; the one with the best validation accuracy is reported. "
+                         "Pass --lrs with no values (and --with-pal) to run only the PAL condition.")
     sp.add_argument("--bp-steps", type=int, default=1000)
     sp.add_argument("--bp-eval-every", type=int, default=50)
     sp.add_argument("--bp-max-step-samples", type=int, default=1024,
