@@ -90,6 +90,7 @@ Checksums are SHA-256 of the newline-joined `split:sample_id` list in storage or
 | Dataset | Split sizes (train / val / test) | SHA-256 | Notes |
 |---|---|---|---|
 | Butterflies | 5,200 / 0 / 1,299 | `6e165559c91ee4e83fe46da31cbbaa4c10e10c4c11235a39d6f9740c5c9c5f1c` | original features; 100 re-extracted images have cosine 1.000000 to the stored ones |
+| Pneumonia (RSNA) | 21,348 / 0 / 5,336 | `532c747989de798dca2519c3814e55998cfb4f8f0056405db56515c982319281` | re-extracted |
 | 20 Newsgroups | 9,422 / 1,885 / 7,539 | `24e73ac697c39f186484d0bf063c4ba6a839d0efce89a30cb544038b2150f713` | re-extracted |
 | IMDB | 24,999 / 5,001 / 20,000 | `1000a2e57eaddb493a3a7ec85ce017ec0935c2532f26c72ff8ee6fc0ce5e2182` | re-extracted |
 | AG News | 63,799 / 12,761 / 51,040 | `a1019682946f31e7936e0018bc9312cada83e31cdc086dfa3bbeff835f3f7d62` | re-extracted |
