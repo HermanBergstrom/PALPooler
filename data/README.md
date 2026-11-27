@@ -67,12 +67,14 @@ The membership and per-class counts above are exact. The original random train/v
 could not be recovered: 32 images shown in stored visualisations (positions and image ids in
 `data/splits/coco_paper_anchors.json`) are not reproduced by common seeded recipes.
 `split_from_paper.py coco` therefore writes a fresh seeded partition (`--seed 42`) with the same
-per-class counts (`data/splits/coco_split.csv`).
+per-class counts (`data/splits/coco_split.csv`); the rebuilt features, Table 1 COCO row and the
+ablations all use this partition.
 
 ### Open Images single-label task (Appendix A.6, Table 11)
 
-1. Labels of an image = distinct bounding-box labels in `oidv6-train-annotations-bbox.csv`
-   (OID train split; class names from the v7 boxable class list, e.g. "Fixed-wing aircraft").
+1. Single-label according to bounding-box annotations: the labels of an image are the distinct
+   bounding-box labels in `oidv6-train-annotations-bbox.csv` (OID train split; class names from
+   the v7 boxable class list, e.g. "Fixed-wing aircraft").
 2. Keep images with exactly one of the 50 Table 11a classes. Labels in Table 11b (78 names as
    printed) and any other label may co-occur.
    Image-level labels are not used: they include hierarchy parents (e.g. Duck images are also
