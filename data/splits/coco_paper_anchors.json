@@ -1,0 +1,258 @@
+[
+ {
+  "split": "train",
+  "pos": 4241,
+  "label": "horse",
+  "image_id": 500977,
+  "thumb_rmse_best": 1.33,
+  "thumb_rmse_second": 43.23
+ },
+ {
+  "split": "train",
+  "pos": 5584,
+  "label": "bench",
+  "image_id": 158737,
+  "thumb_rmse_best": 1.68,
+  "thumb_rmse_second": 60.32
+ },
+ {
+  "split": "train",
+  "pos": 8085,
+  "label": "motorcycle",
+  "image_id": 475389,
+  "thumb_rmse_best": 0.72,
+  "thumb_rmse_second": 47.23
+ },
+ {
+  "split": "train",
+  "pos": 8873,
+  "label": "airplane",
+  "image_id": 253419,
+  "thumb_rmse_best": 0.95,
+  "thumb_rmse_second": 25.74
+ },
+ {
+  "split": "train",
+  "pos": 10670,
+  "label": "train",
+  "image_id": 185789,
+  "thumb_rmse_best": 0.71,
+  "thumb_rmse_second": 49.58
+ },
+ {
+  "split": "train",
+  "pos": 16451,
+  "label": "cup",
+  "image_id": 178370,
+  "thumb_rmse_best": 0.71,
+  "thumb_rmse_second": 55.46
+ },
+ {
+  "split": "train",
+  "pos": 16688,
+  "label": "clock",
+  "image_id": 310155,
+  "thumb_rmse_best": 4.11,
+  "thumb_rmse_second": 55.87
+ },
+ {
+  "split": "train",
+  "pos": 17104,
+  "label": "clock",
+  "image_id": 513616,
+  "thumb_rmse_best": 0.73,
+  "thumb_rmse_second": 20.17
+ },
+ {
+  "split": "train",
+  "pos": 21090,
+  "label": "giraffe",
+  "image_id": 496210,
+  "thumb_rmse_best": 1.0,
+  "thumb_rmse_second": 34.95
+ },
+ {
+  "split": "train",
+  "pos": 21533,
+  "label": "giraffe",
+  "image_id": 95360,
+  "thumb_rmse_best": 0.93,
+  "thumb_rmse_second": 31.46
+ },
+ {
+  "split": "train",
+  "pos": 23108,
+  "label": "skis",
+  "image_id": 509943,
+  "thumb_rmse_best": 0.71,
+  "thumb_rmse_second": 53.1
+ },
+ {
+  "split": "train",
+  "pos": 26351,
+  "label": "surfboard",
+  "image_id": 481314,
+  "thumb_rmse_best": 0.72,
+  "thumb_rmse_second": 35.84
+ },
+ {
+  "split": "train",
+  "pos": 26506,
+  "label": "surfboard",
+  "image_id": 115584,
+  "thumb_rmse_best": 1.13,
+  "thumb_rmse_second": 55.35
+ },
+ {
+  "split": "train",
+  "pos": 28709,
+  "label": "pizza",
+  "image_id": 415903,
+  "thumb_rmse_best": 1.17,
+  "thumb_rmse_second": 52.45
+ },
+ {
+  "split": "train",
+  "pos": 29999,
+  "label": "toilet",
+  "image_id": 182056,
+  "thumb_rmse_best": 0.87,
+  "thumb_rmse_second": 40.02
+ },
+ {
+  "split": "train",
+  "pos": 30772,
+  "label": "baseball bat",
+  "image_id": 324497,
+  "thumb_rmse_best": 0.7,
+  "thumb_rmse_second": 53.95
+ },
+ {
+  "split": "val",
+  "pos": 289,
+  "label": "dog",
+  "image_id": 252745,
+  "thumb_rmse_best": 0.7,
+  "thumb_rmse_second": 65.41
+ },
+ {
+  "split": "val",
+  "pos": 430,
+  "label": "bird",
+  "image_id": 150562,
+  "thumb_rmse_best": 0.7,
+  "thumb_rmse_second": 46.58
+ },
+ {
+  "split": "val",
+  "pos": 1184,
+  "label": "horse",
+  "image_id": 176791,
+  "thumb_rmse_best": 0.69,
+  "thumb_rmse_second": 53.03
+ },
+ {
+  "split": "val",
+  "pos": 1329,
+  "label": "horse",
+  "image_id": 385804,
+  "thumb_rmse_best": 18.09,
+  "thumb_rmse_second": 51.86
+ },
+ {
+  "split": "val",
+  "pos": 1779,
+  "label": "bench",
+  "image_id": 578047,
+  "thumb_rmse_best": 1.87,
+  "thumb_rmse_second": 41.34
+ },
+ {
+  "split": "val",
+  "pos": 3177,
+  "label": "airplane",
+  "image_id": 338383,
+  "thumb_rmse_best": 1.33,
+  "thumb_rmse_second": 31.95
+ },
+ {
+  "split": "val",
+  "pos": 3890,
+  "label": "train",
+  "image_id": 486451,
+  "thumb_rmse_best": 2.42,
+  "thumb_rmse_second": 60.5
+ },
+ {
+  "split": "val",
+  "pos": 4009,
+  "label": "boat",
+  "image_id": 537064,
+  "thumb_rmse_best": 0.68,
+  "thumb_rmse_second": 24.39
+ },
+ {
+  "split": "val",
+  "pos": 4791,
+  "label": "bed",
+  "image_id": 541973,
+  "thumb_rmse_best": 0.71,
+  "thumb_rmse_second": 46.69
+ },
+ {
+  "split": "val",
+  "pos": 4859,
+  "label": "bed",
+  "image_id": 498091,
+  "thumb_rmse_best": 0.8,
+  "thumb_rmse_second": 61.22
+ },
+ {
+  "split": "val",
+  "pos": 5277,
+  "label": "oven",
+  "image_id": 326293,
+  "thumb_rmse_best": 0.68,
+  "thumb_rmse_second": 42.6
+ },
+ {
+  "split": "val",
+  "pos": 5712,
+  "label": "clock",
+  "image_id": 344374,
+  "thumb_rmse_best": 1.82,
+  "thumb_rmse_second": 16.89
+ },
+ {
+  "split": "val",
+  "pos": 6946,
+  "label": "giraffe",
+  "image_id": 104028,
+  "thumb_rmse_best": 0.72,
+  "thumb_rmse_second": 41.4
+ },
+ {
+  "split": "val",
+  "pos": 7625,
+  "label": "skis",
+  "image_id": 32386,
+  "thumb_rmse_best": 0.7,
+  "thumb_rmse_second": 56.8
+ },
+ {
+  "split": "val",
+  "pos": 7773,
+  "label": "skateboard",
+  "image_id": 540471,
+  "thumb_rmse_best": 1.18,
+  "thumb_rmse_second": 37.21
+ },
+ {
+  "split": "val",
+  "pos": 8455,
+  "label": "surfboard",
+  "image_id": 460918,
+  "thumb_rmse_best": 1.21,
+  "thumb_rmse_second": 64.05
+ }
+]
