@@ -416,6 +416,14 @@ def compute_patch_pooling_weights(
         weights /= weights.sum()
         return weights.astype(np.float32)
 
+    if weight_method == "max_prob":
+        max_probs = patch_probs.max(axis=1).clip(1e-7, 1.0)
+        logits_scaled = np.log(max_probs) / temperature
+        logits_scaled -= logits_scaled.max()
+        weights = np.exp(logits_scaled)
+        weights /= weights.sum()
+        return weights.astype(np.float32)
+
     # --- default: correct_class_prob method ---
     true_class_probs = patch_probs[:, true_label].clip(1e-7, 1.0 - 1e-7)  # [P]
     logits = np.log(true_class_probs)
@@ -565,6 +573,10 @@ def compute_patch_quality_logits(
         scores = (cjs / ((K - 1) * np.log(2))).clip(1e-7, 1.0)
         return (np.log(scores) / temperature).astype(np.float32)
 
+    if weight_method == "max_prob":
+        p = patch_probs.max(axis=1).clip(1e-7, 1.0)
+        return (np.log(p) / temperature).astype(np.float32)
+
     # --- default: correct_class_prob method ---
     p = patch_probs[:, true_label].clip(1e-7, 1.0 - 1e-7)
     return (np.log(p) / temperature).astype(np.float32)
@@ -674,6 +686,10 @@ def compute_patch_quality_logits_gpu(
         cjs = js_bin.sum(dim=1)                                          # [P]
         scores = (cjs / ((K - 1) * math.log(2))).clamp(eps_clip, 1.0)
         return (scores.log() / temperature).float()
+
+    if weight_method == "max_prob":
+        p = patch_probs.max(dim=1).values.clamp(eps_clip, 1.0)
+        return (p.log() / temperature).float()
 
     # --- default: correct_class_prob ---
     p = patch_probs[:, true_label].clamp(eps_clip, 1.0 - eps_clip)
